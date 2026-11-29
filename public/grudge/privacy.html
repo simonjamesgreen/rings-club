@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grudge Privacy</title><link rel="stylesheet" href="/grudge/style.css"></head><body><div class="wrap"><header><a class="brand" href="/grudge/">Grudge<span>.</span></a><nav><a href="/grudge/support.html">Support</a><a href="/grudge/privacy.html">Privacy</a></nav></header>
 <h1>Privacy policy</h1>
 <p class="lede">The short version: Grudge uses your activity to run your league, shows it to the people in your leagues, and nothing else. No ads, no tracking, no selling your data.</p>
-<p class="small">Last updated 25 November 2026</p>
+<p class="small">Last updated 29 November 2026</p>
 
 <h2>Who we are</h2>
 <p>Grudge is made by Simon Green, an independent developer based in London, UK. For this policy, Simon Green is the data controller. Contact: <a href="mailto:simonjamesgreen@gmail.com">simonjamesgreen@gmail.com</a>.</p>
@@ -21,11 +21,17 @@
 <tr><td><strong>Home time zone</strong></td><td>So your days are counted on home time when you travel</td></tr>
 <tr><td><strong>Notifications</strong>: a push token for your device</td><td>To send the alerts you've allowed</td></tr>
 <tr><td><strong>Device time zone</strong>, when you create a league</td><td>So the league's day starts and ends at the right time</td></tr>
+<tr><td><strong>Profile photo and bio</strong>, if you add them</td><td>So your leagues can see who's who</td></tr>
+<tr><td><strong>Phone number</strong>, if you add it: only a scrambled (SHA-256) version, never the number itself</td><td>So friends who have your number can find you on Grudge</td></tr>
+<tr><td><strong>Contacts</strong>, only if you tap Check my contacts: numbers are scrambled on your phone and compared once. Nothing from your contacts is stored</td><td>To show which of your contacts already play, and let you text the others an invite</td></tr>
+<tr><td><strong>Coach</strong> messages, if you use Ask the Coach</td><td>So the Coach can carry on the conversation</td></tr>
 <tr><td><strong>Feedback</strong> you send, with the app and iOS version</td><td>To fix problems and improve Grudge</td></tr>
 </table>
 
 <h2>Who can see it</h2>
 <p>People in your leagues see your name, colour, your daily active calories and target, your percentage of target, points, cards and your messages. They also see your season totals for the extra stats (distances, stairs, walking pace and stride) unless you switch off <strong>Share extra stats</strong> in You → Account. Shields are only visible to you. Private messages are only visible to you and the person you are chatting with, unless one of you reports a message, which sends it to us to review. Private messages are only available in invite-code leagues, not open leagues. Other players can only see your activity for the last few days of a live race, not your history. Nobody outside your leagues can see your activity.</p>
+<p><strong>Leaderboards.</strong> The Friends leaderboard shows people who share a league with you. The Global leaderboard shows your name, photo and totals (days won, attacks landed and players you invited) to other Grudge players, unless you switch off <strong>Show me on global leaderboards</strong> in You → Account. It never shows your activity or calories.</p>
+<p><strong>Ghost races</strong> are just for you: nobody else sees them.</p>
 
 <h2>Apple Health data</h2>
 <p>Data from Apple Health is only used to run your leagues. It is never used for advertising or marketing, never sold, and never shared with anyone for any other purpose. You can stop Grudge reading it at any time in the Health app under Sharing → Apps → Grudge.</p>
@@ -33,11 +39,14 @@
 <h2>The Pundit (optional)</h2>
 <p>If the host of a league switches on the Pundit, Grudge writes a daily match report using Anthropic's Claude AI. For that report we send Anthropic the league name, players' names and pronouns (if they've picked them), each player's percentage of target, points, rest days, and the cards played that day. We never send calorie figures or any other raw Apple Health data. If the host also allows the Pundit to read Banter, recent chat messages from that day are included. Anthropic processes this to write the report and, under its commercial terms, does not use it to train its models. Banter tells everyone in the league when the Pundit is switched on or off.</p>
 
+<h2>The Coach (optional)</h2>
+<p>If you use Ask the Coach, your message is sent to Anthropic's Claude AI together with your own game details: your target, your activity today and for the last week, your leagues, the tables, your cards and any cards played on you today. Nothing about other players beyond their names and points is included. If you switch on the Coach's daily notes, they're written by Grudge itself from the same details and sent to you as notifications. The Coach isn't medical advice. Anthropic processes this to write replies and, under its commercial terms, does not use it to train its models.</p>
+
 <h2>Services we use</h2>
 <ul>
 <li><strong>Supabase</strong>: hosts our database and server code, in London (UK).</li>
 <li><strong>Apple</strong>: Sign in with Apple, Apple Health on your device, in-app purchases and push notifications.</li>
-<li><strong>Anthropic</strong>: only for the Pundit, as described above.</li>
+<li><strong>Anthropic</strong>: only for the Pundit and the Coach, as described above.</li>
 </ul>
 <p>We don't use analytics, advertising or tracking tools, and we don't track you across other apps or websites.</p>
 

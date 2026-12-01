@@ -1,12 +1,212 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grudge</title><meta name="description" content="Grudge: a fitness league for you and your mates, scored on your Apple Watch."><meta name="apple-itunes-app" content="app-id=6827636353"><link rel="stylesheet" href="/grudge/style.css"></head><body><div class="wrap"><header><a class="brand" href="/grudge/">Grudge<span>.</span></a><nav><a href="/grudge/support.html">Support</a><a href="/grudge/privacy.html">Privacy</a></nav></header>
-<section class="hero"><h1>Your mates. Your Watch. One grudge.</h1>
-<p class="lede">Grudge is a fitness league for small groups of friends. Everyone races against their own normal day, so the fittest person doesn't win by default. Hit your target, earn cards, and fire them at each other.</p>
-<span class="pill">Private leagues</span><span class="pill">Fair targets</span><span class="pill">Cards and chaos</span><span class="pill">Banter</span></section>
-<div class="card"><h2 style="margin-top:0">How it works</h2><ul>
-<li>Grudge reads your active calories from Apple Health and works out your normal day.</li>
-<li>Each day you're scored on how far past your target you get, as a percentage.</li>
-<li>Hit 125% of your target and you earn cards: Darts, Leeches, Heat-seekers and Turbos. Shields are secret.</li>
-<li>Banter with your league, private chats with your mates, and an AI pundit if you dare.</li><li>Points every morning, a winner every season, and someone always holds a grudge.</li></ul></div>
-<p style="margin:24px 0 8px"><a href="https://apps.apple.com/app/grudge-fitness-league/id6827636353" style="display:inline-block;background:#C8F53B;color:#1C1C1E;font-weight:800;font-size:18px;padding:16px 22px;border-radius:14px;text-decoration:none">Get Grudge on the App Store</a></p>
-<p class="small">Grudge needs an iPhone and works best with an Apple Watch.</p>
-<footer>Grudge is made in London by Simon Green. <a href="/grudge/terms.html">Terms</a> · <a href="/grudge/privacy.html">Privacy</a> · <a href="/grudge/support.html">Support</a></footer></div></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grudge: the fitness league for you and your mates</title>
+<meta name="description" content="Grudge is a fitness league for small groups of friends. Everyone races their own normal day, scored from Apple Health. Earn cards, fire them at your mates, and settle it every morning.">
+<meta name="apple-itunes-app" content="app-id=6827636353">
+<meta property="og:title" content="Grudge: the fitness league for you and your mates">
+<meta property="og:description" content="Race your own normal day. Earn cards. Fire them at your mates.">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--bg:#F2F2F7;--card:#FFF;--text:#1C1C1E;--soft:#3A3A3C;--quiet:#6C6C70;--lime:#C8F53B;--limeTint:#F2FBD9;--olive:#4D7C0F;--accent:#0A66D6;--flare:#FF375F;--line:#E5E5EA;--ink:#1C1C1E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{font-weight:900;font-size:26px;letter-spacing:-.03em;color:var(--text);text-decoration:none}
+.brand span{color:var(--flare)}
+nav a{color:var(--quiet);text-decoration:none;margin-left:18px;font-weight:700;font-size:15px}
+nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--lime);color:var(--ink);font-weight:800;font-size:18px;padding:16px 24px;border-radius:16px;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.btn:hover{filter:brightness(.97)}
+.btn.small{font-size:15px;padding:10px 16px;border-radius:12px}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin:0 0 10px}
+h1{font-size:64px;line-height:.98;letter-spacing:-.04em;margin:0 0 18px;font-weight:900;text-transform:uppercase}
+h2{font-size:40px;line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;font-weight:900}
+h3{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.lede{font-size:21px;line-height:1.45;color:var(--soft);margin:0 0 26px;max-width:560px}
+.muted{color:var(--quiet);font-size:15px}
+section{padding:72px 0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:36px 0 72px}
+.pill{display:inline-block;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin:0 8px 8px 0}
+/* phone mock */
+.phone{width:320px;margin:0 auto;background:#111;border-radius:46px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.screen{background:var(--bg);border-radius:36px;padding:26px 16px 20px;overflow:hidden}
+.screen .day{display:inline-block;background:var(--lime);color:var(--ink);font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+.screen .title{font-weight:900;font-size:22px;letter-spacing:-.02em;margin:10px 0 12px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-weight:700;font-size:15px}
+.row .pos{color:var(--quiet);width:14px}
+.dot{width:10px;height:10px;border-radius:5px;flex:none}
+.row .name{flex:1}
+.row .pct{font-variant-numeric:tabular-nums}
+.row .sub{display:block;font-weight:600;font-size:11px;color:var(--quiet)}
+.row.hit{outline:2px solid var(--flare)}
+.toast{background:var(--ink);color:#F2F1EC;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:12px}
+.toast b{color:var(--lime)}
+/* story */
+.story{background:var(--card);border-radius:28px;padding:48px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.story p{margin:0 0 14px;color:var(--soft)}
+.quote{font-weight:900;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.quote span{background:var(--lime);padding:0 6px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.step{background:var(--card);border-radius:22px;padding:24px}
+.num{display:inline-flex;width:34px;height:34px;border-radius:17px;background:var(--lime);font-weight:900;align-items:center;justify-content:center;margin-bottom:14px}
+.step p{margin:0;color:var(--soft);font-size:16px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
+.gcard{background:var(--card);border-radius:20px;padding:18px;border-top:6px solid var(--c)}
+.gcard h3{font-size:18px}
+.gcard p{margin:0;font-size:14px;color:var(--soft);line-height:1.4}
+.gcard .fx{font-weight:900;font-size:22px;margin:6px 0 8px;color:var(--c)}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.feat{background:var(--card);border-radius:22px;padding:22px}
+.feat p{margin:0;color:var(--soft);font-size:16px}
+.feat .ico{font-size:26px;margin-bottom:8px}
+/* faq */
+details{background:var(--card);border-radius:18px;padding:18px 22px;margin:10px 0}
+summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--quiet);font-weight:700}
+details[open] summary:after{content:"–"}
+details p{margin:10px 0 0;color:var(--soft)}
+.cta{background:var(--ink);color:#F2F1EC;border-radius:28px;padding:56px 40px;text-align:center}
+.cta h2{color:#F2F1EC}
+.cta p{color:#A3A3A0;margin:0 0 24px}
+footer{padding:40px 0 60px;color:var(--quiet);font-size:14px}
+footer a{color:var(--quiet);margin-right:14px}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  h1{font-size:46px}
+  .story{grid-template-columns:1fr;padding:30px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .feats,.steps{grid-template-columns:1fr}
+}
+@media (max-width:480px){h1{font-size:40px}h2{font-size:32px}nav a.hide{display:none}.phone{width:290px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/grudge/">Grudge<span>.</span></a>
+  <nav><a class="hide" href="#how">How it works</a><a class="hide" href="#story">Our story</a><a href="/grudge/support.html">Support</a></nav>
+</header>
+
+<div class="hero">
+  <div>
+    <p class="kicker">The fitness league for you and your mates</p>
+    <h1>Your mates.<br>Your Watch.<br>One grudge.</h1>
+    <p class="lede">Grudge turns your Apple Watch into a running battle with your friends. Everyone races their own normal day, so the fittest person doesn't win by default. Hit your target, earn cards, and fire them at each other.</p>
+    <a class="btn" href="https://apps.apple.com/app/grudge-fitness-league/id6827636353">Get Grudge on the App Store</a>
+    <p class="muted" style="margin-top:12px">Free on iPhone. Best with an Apple Watch.</p>
+  </div>
+  <div aria-hidden="true">
+    <div class="phone"><div class="screen">
+      <span class="day">DAY 5 OF 21</span>
+      <div class="title">The Friday Grudge</div>
+      <div class="row"><span class="pos">1</span><span class="dot" style="background:#0A84FF"></span><span class="name">Jess</span><span class="pct">148%</span></div>
+      <div class="row hit"><span class="pos">2</span><span class="dot" style="background:#FF9F0A"></span><span class="name">Tom<span class="sub">Turbo ×1.25 · Sam's Dart ×0.75</span></span><span class="pct">131%</span></div>
+      <div class="row"><span class="pos">3</span><span class="dot" style="background:#BF5AF2"></span><span class="name">Priya</span><span class="pct">112%</span></div>
+      <div class="row"><span class="pos">4</span><span class="dot" style="background:#30D158"></span><span class="name">Sam</span><span class="pct">97%</span></div>
+      <div class="toast">Sam fired a <b>Dart</b> at Tom. Banter's been told.</div>
+    </div></div>
+  </div>
+</div>
+</div>
+
+<section id="story">
+<div class="wrap">
+  <div class="story">
+    <div>
+      <p class="kicker">Why we made it</p>
+      <p class="quote">The fittest one <span>always</span> won. So we changed the rules.</p>
+    </div>
+    <div>
+      <p>Grudge started in the summer of 2026 as a side game between four friends in London. We all wore Apple Watches, we all closed our rings, and we all wanted to beat each other.</p>
+      <p>The problem was obvious by week one. Whoever moved most won every day, and everyone else stopped trying. So we gave each of us a target based on our own normal day and scored every day as a percentage. Suddenly anyone could beat anyone, and every day was close.</p>
+      <p>Then we added power-ups, because a fitness app should be a bit less serious. Hit a big day and you earn a card to fire at a mate. Our first season ran on a homemade web app and a lot of WhatsApp trash talk.</p>
+      <p>It worked a little too well. Friends wanted in, then their friends, so we rebuilt it properly as an iPhone app. That's Grudge: still made by the same group of mates, and still settled every morning.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="how" style="padding-top:0">
+<div class="wrap">
+  <p class="kicker">How it works</p>
+  <h2>Three things to know</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Start a league</h3><p>Pick a name and a length, send the link to your mates, and choose a start day. Seasons run from a few days to two months.</p></div>
+    <div class="step"><div class="num">2</div><h3>Just move</h3><p>Grudge reads your activity from Apple Health. Nothing to log. Your target is your own normal day, set once a month and the same in every league.</p></div>
+    <div class="step"><div class="num">3</div><h3>Settle it every morning</h3><p>Each day is scored as a percentage of your target. Points the next morning, a table all season, and a winner at the end. Someone always holds a grudge.</p></div>
+  </div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+  <p class="kicker">The cards</p>
+  <h2>Hit 125% and you earn one</h2>
+  <p class="lede" style="margin-bottom:0">Play them between 7am and 11pm. Only one card counts on each player a day, so timing is everything.</p>
+  <div class="cards">
+    <div class="gcard" style="--c:#FF375F"><h3>Dart</h3><div class="fx">−25%</div><p>Pick a rival and take a quarter off their day.</p></div>
+    <div class="gcard" style="--c:#30D158"><h3>Leech</h3><div class="fx">−15% / +15%</div><p>Drain a rival and keep what you take.</p></div>
+    <div class="gcard" style="--c:#BF5AF2"><h3>Heat-seeker</h3><div class="fx">−25%</div><p>Goes for whoever finishes top. Built for show-offs.</p></div>
+    <div class="gcard" style="--c:#FF9F0A"><h3>Turbo</h3><div class="fx">×1.25</div><p>Boost your own day. Also uses up your card slot, so nothing else can land.</p></div>
+    <div class="gcard" style="--c:#0A84FF"><h3>Shield</h3><div class="fx">Blocked</div><p>Stops the next attack. Secret until something bounces off it.</p></div>
+  </div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+  <p class="kicker">Everything else</p>
+  <h2>Built for groups of mates</h2>
+  <div class="feats">
+    <div class="feat"><div class="ico">💬</div><h3>Banter</h3><p>Every league has its own chat, plus private messages with your mates. Reactions, replies and @mentions included.</p></div>
+    <div class="feat"><div class="ico">🎙️</div><h3>The Pundit</h3><p>An AI match report every morning, written from the day's real results. Switch it on if your league can take it.</p></div>
+    <div class="feat"><div class="ico">📣</div><h3>The Coach</h3><p>Optional. A short note at 8am and a nudge at 3pm if you're behind. Ask it anything about your day.</p></div>
+    <div class="feat"><div class="ico">👻</div><h3>Ghost races</h3><p>No league on? Race yourself from four weeks ago, cards and all.</p></div>
+    <div class="feat"><div class="ico">🛌</div><h3>Rest days</h3><p>Ill, travelling or Watch flat? Take a rest day. It counts as at least 100% and nobody can hit you.</p></div>
+    <div class="feat"><div class="ico">🏆</div><h3>Leaderboards</h3><p>See who wins most days, lands the most hits and brings in the most mates, across your friends or everyone.</p></div>
+  </div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+  <p class="kicker">Questions</p>
+  <h2>Good to know</h2>
+  <details><summary>Is it fair if my mates are fitter than me?</summary><p>Yes. That's the whole point. Your target comes from your own recent days, so 100% means a normal day for you. You're racing your own normal, not someone else's.</p></details>
+  <details><summary>Do I need an Apple Watch?</summary><p>An Apple Watch works best. Garmin and other watches that sync to Apple Health work too, and your iPhone counts steps on its own. Every watch counts calories a bit differently, which is fine: your target comes from your own watch.</p></details>
+  <details><summary>How much does it cost?</summary><p>Grudge is free. You can buy an optional Supply Drop of extra cards in a league, but you never need to.</p></details>
+  <details><summary>What happens to my health data?</summary><p>Grudge only reads daily activity totals, never writes to Apple Health, and never sells or shares your data. Your leagues see your daily percentage and calories; nobody else does. <a href="/grudge/privacy.html">Read the privacy policy</a>.</p></details>
+  <details><summary>Can I play without mates?</summary><p>Yes. Join an open league with players at a similar level, or start a ghost race against yourself.</p></details>
+  <details><summary>Who can play?</summary><p>Anyone aged 13 and over. Under-18s can't use private messages or open leagues with strangers.</p></details>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+  <div class="cta">
+    <h2>Start a grudge tonight</h2>
+    <p>Set up a league in a minute and send the link to the group chat.</p>
+    <a class="btn" href="https://apps.apple.com/app/grudge-fitness-league/id6827636353">Get Grudge on the App Store</a>
+    <p style="margin:18px 0 0;font-size:15px">Follow along on <a style="color:#C8F53B" href="https://www.instagram.com/grudge.fitness.league/">Instagram</a></p>
+  </div>
+</div>
+</section>
+
+<div class="wrap">
+<footer>
+  <p>Grudge is made in London by Simon Green and friends.</p>
+  <a href="/grudge/support.html">Support</a><a href="/grudge/privacy.html">Privacy</a><a href="/grudge/terms.html">Terms</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grudge Privacy</title><link rel="stylesheet" href="/grudge/style.css"></head><body><div class="wrap"><header><a class="brand" href="/grudge/">Grudge<span>.</span></a><nav><a href="/grudge/support.html">Support</a><a href="/grudge/privacy.html">Privacy</a></nav></header>
 <h1>Privacy policy</h1>
 <p class="lede">The short version: Grudge uses your activity to run your league, shows it to the people in your leagues, and nothing else. No ads, no tracking, no selling your data.</p>
-<p class="small">Last updated 29 November 2026</p>
+<p class="small">Last updated 2 December 2026</p>
 
 <h2>Who we are</h2>
 <p>Grudge is made by Simon Green, an independent developer based in London, UK. For this policy, Simon Green is the data controller. Contact: <a href="mailto:simonjamesgreen@gmail.com">simonjamesgreen@gmail.com</a>.</p>
@@ -24,6 +24,7 @@
 <tr><td><strong>Profile photo and bio</strong>, if you add them</td><td>So your leagues can see who's who</td></tr>
 <tr><td><strong>Phone number</strong>, if you add it: only a scrambled (SHA-256) version, never the number itself</td><td>So friends who have your number can find you on Grudge</td></tr>
 <tr><td><strong>Contacts</strong>, only if you tap Check my contacts: numbers are scrambled on your phone and compared once. Nothing from your contacts is stored</td><td>To show which of your contacts already play, and let you text the others an invite</td></tr>
+<tr><td><strong>Photos and GIFs</strong> you post in Banter. Photos are stored privately and only people in that league can open them. GIFs come from GIPHY and we store only a link to them</td><td>To share them with your league</td></tr>
 <tr><td><strong>Coach</strong> messages, if you use Ask the Coach</td><td>So the Coach can carry on the conversation</td></tr>
 <tr><td><strong>Feedback</strong> you send, with the app and iOS version</td><td>To fix problems and improve Grudge</td></tr>
 </table>
@@ -40,13 +41,15 @@
 <p>If the host of a league switches on the Pundit, Grudge writes a daily match report using Anthropic's Claude AI. For that report we send Anthropic the league name, players' names and pronouns (if they've picked them), each player's percentage of target, points, rest days, and the cards played that day. We never send calorie figures or any other raw Apple Health data. If the host also allows the Pundit to read Banter, recent chat messages from that day are included. Anthropic processes this to write the report and, under its commercial terms, does not use it to train its models. Banter tells everyone in the league when the Pundit is switched on or off.</p>
 
 <h2>The Coach (optional)</h2>
+<p>Every photo posted in Banter is checked automatically by Anthropic's Claude AI before anyone sees it, to keep out nudity, violence and other content that isn't allowed. Only the photo itself is sent for the check. Photos that fail are deleted straight away and never posted. Anthropic processes photos only to do the check and, under its commercial terms, does not use them to train its models.</p>
 <p>If you use Ask the Coach, your message is sent to Anthropic's Claude AI together with your own game details: your target, your activity today and for the last week, your leagues, the tables, your cards and any cards played on you today. Nothing about other players beyond their names and points is included. If you switch on the Coach's daily notes, they're written by Grudge itself from the same details and sent to you as notifications. The Coach isn't medical advice. Anthropic processes this to write replies and, under its commercial terms, does not use it to train its models.</p>
 
 <h2>Services we use</h2>
 <ul>
 <li><strong>Supabase</strong>: hosts our database and server code, in London (UK).</li>
 <li><strong>Apple</strong>: Sign in with Apple, Apple Health on your device, in-app purchases and push notifications.</li>
-<li><strong>Anthropic</strong>: only for the Pundit and the Coach, as described above.</li>
+<li><strong>Anthropic</strong>: only for the Pundit, the Coach and checking Banter photos, as described above.</li>
+<li><strong>GIPHY</strong>: to search for GIFs in Banter. Your search words are sent to GIPHY through our server, not linked to your name. GIFs you see are loaded from GIPHY.</li>
 </ul>
 <p>We don't use analytics, advertising or tracking tools, and we don't track you across other apps or websites.</p>
 

@@ -85,6 +85,11 @@ for (b, c) in chapters:
         s = quiet(a, p[1] - 0.15, r[0] + 0.15) if p else quiet(a, r[0] - 0.7, r[0] + 0.1)
         e = quiet(a, r[1] - 0.15, n[0] + 0.15) if n else min(len(a) / SR, r[1] + 0.8)
         cut.append([round(max(s, r[0] - 0.45, 0), 2), round(min(e, r[1] + 0.7), 2)])
+    # A verse the recogniser missed: if both neighbours are known, it is what lies between them
+    for i in range(1, len(cut) - 1):
+        if not cut[i] and groups[i] and cut[i - 1] and cut[i + 1]:
+            gap = [round(cut[i - 1][1] - 0.1, 2), round(cut[i + 1][0] + 0.1, 2)]
+            if 0.2 < (gap[1] - gap[0]) / len(groups[i]) < 0.8: cut[i] = gap
     T = {str(v): cut[i] for i, (v, t) in enumerate(text[(b, c)]) if cut[i]}
     times[b][str(c)] = T
     lost = [v for i, (v, t) in enumerate(text[(b, c)]) if norm(t) and not cut[i]]

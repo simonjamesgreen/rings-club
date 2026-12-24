@@ -30,12 +30,8 @@ for n in re.findall(r'href="(BSB_(\d\d)_\w+?_(\d{3})\w*\.mp3)"', fetch(BASE).dec
 bible = json.load(open("BSB.json"))
 text = {(b, c["chapter"]): [(v["verse"], v["text"]) for v in c["verses"]] for b, bk in enumerate(bible["books"], 1) for c in bk["chapters"]}
 # Manna shows a psalm's title apart from verse 1, so verse 1 starts after the title is read
-titles = json.load(open("tools/manna-audio/psalm_titles.json"))
-titles = titles if isinstance(titles, dict) else {str(x.get("chapter")): x.get("title") for x in titles}
-for c, title in titles.items():
-    k = (19, int(c)); v, t = text[k][0]
-    if title and t.startswith(title): text[k][0] = (v, t[len(title):].strip())
-    elif title: print("title differs", c)
+for c, x in json.load(open("tools/manna-audio/psalm_titles.json")).items():
+    if x["title"]: text[(19, int(c))][0] = (text[(19, int(c))][0][0], x["body"])
 clips = defaultdict(list)
 for k in open("tools/manna-audio/clips.txt").read().split():
     b, c, f, t = map(int, k.split("-"))

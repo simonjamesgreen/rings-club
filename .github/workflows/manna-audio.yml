@@ -1,0 +1,46 @@
+name: Manna audio
+# Run by hand. Works out verse timings and passage clips from the public domain BSB recording read by Bob Souer.
+# Results go to the manna-audio branch to be checked before they reach the website.
+on:
+  workflow_dispatch:
+    inputs:
+      only: { description: 'Chapters, e.g. 19-23 43-11 (empty = whole Bible)', default: '' }
+      shards: { description: 'JSON list of machines, e.g. [0,1,2]', default: '[0]' }
+permissions:
+  contents: write
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper numpy requests
+      - run: curl -fsSL https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/BSB.json -o BSB.json
+      - run: python tools/manna-audio/audio.py
+        env:
+          ONLY: ${{ inputs.only }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+      - uses: actions/upload-artifact@v5
+        with:
+          name: audio-${{ matrix.shard }}
+          path: out
+  save:
+    needs: listen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with: { path: /tmp/got, merge-multiple: true }
+      - run: |
+          git config user.name "manna-bot"; git config user.email "manna-bot@users.noreply.github.com"
+          git checkout --orphan manna-audio; git rm -rfq .; cp -r /tmp/got/. .
+          git add -A; git commit -qm "Manna audio results"; git push -f origin manna-audio

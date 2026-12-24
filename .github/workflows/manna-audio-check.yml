@@ -1,0 +1,14 @@
+name: Manna audio check
+# Run by hand. Confirms the recordings are live on the website.
+on: { workflow_dispatch: {} }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          S=https://rings-club.com/manna/audio
+          for u in $S/index.json $S/times/19.json $S/clips/19-94-19-19.m4a $S/clips/23-60-1-1.m4a https://openbible.com/audio/souer/BSB_19_Psa_023.mp3; do
+            curl -sSL -r 0-999 -o /tmp/x -w "%{http_code} %{content_type} %{size_download} $u\n" "$u"
+          done
+          curl -sSL $S/index.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(len(d['clips']), len(d['books']))"
+          curl -sSL $S/clips/60-5-7-7.m4a -o c.m4a; sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1; ffprobe -v error -show_entries format=duration:stream=codec_name c.m4a

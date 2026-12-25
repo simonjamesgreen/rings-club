@@ -7,7 +7,7 @@ jobs:
     steps:
       - run: |
           S=https://rings-club.com/manna/audio
-          for u in $S/index.json $S/times/19.json $S/clips/19-94-19-19.m4a $S/clips/23-60-1-1.m4a https://openbible.com/audio/souer/BSB_19_Psa_023.mp3; do
+          for u in https://rings-club.com/manna/social/2026-12-27_1800_reel_m.mp4 $S/index.json $S/times/19.json $S/clips/19-94-19-19.m4a $S/clips/23-60-1-1.m4a https://openbible.com/audio/souer/BSB_19_Psa_023.mp3; do
             curl -sSL -r 0-999 -o /tmp/x -w "%{http_code} %{content_type} %{size_download} $u\n" "$u"
           done
           curl -sSL $S/index.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(len(d['clips']), len(d['books']))"
